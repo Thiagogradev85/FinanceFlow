@@ -28,7 +28,7 @@ npm run dev            # sobe Docker + API + frontend juntos
 
 Outros scripts: `npm run dev:back` (só API), `npm run dev:front` (só web), `npm run kafka:up` (sobe Kafka — Fase 2), `npm test` (testes do back).
 
-No primeiro boot a API **aplica as migrations e semeia dados de exemplo** sozinha (2 contas, 3 categorias, 3 transações).
+No primeiro boot a API aplica as migrations automaticamente. A seed de demonstração fica desligada por padrão em todos os ambientes, incluindo produção. Para habilitá-la explicitamente em um ambiente vazio, defina `Database__SeedDemoData=true`; ela cria 2 contas e 17 categorias, sem transações.
 
 ### Opção 3 — WSL2 (Linux nativo, sem Docker Desktop) ⭐ ambiente canônico
 Docker Engine + .NET SDK + Node todos nativos no Ubuntu WSL2, com o clone em **ext4 real** (não em `/mnt/c`). É o ambiente oficial do projeto — alinhado com a XP e ~10x mais rápido em I/O que rodar a partir do disco do Windows.

@@ -13,6 +13,8 @@ services:
     envVars:
       - key: ASPNETCORE_ENVIRONMENT
         value: Production
+      - key: Database__SeedDemoData
+        value: "false"
       # sync:false = NÃO commitar o valor; você preenche no dashboard do Render (são segredos).
       - key: ConnectionStrings__Postgres   # connection string do Neon (cole a URI postgresql:// como vem; o app converte)
         sync: false
