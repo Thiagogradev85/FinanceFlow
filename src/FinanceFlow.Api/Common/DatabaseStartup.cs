@@ -8,7 +8,7 @@ namespace FinanceFlow.Api.Common;
 
 public static class DatabaseStartup
 {
-    /// <summary>Aplica as migrations dos dois módulos e, se vazio, semeia dados de demonstração.</summary>
+    /// <summary>Aplica as migrations e semeia dados de demonstração somente quando habilitado.</summary>
     public static async Task UseDatabaseStartupAsync(this WebApplication app)
     {
         using var scope = app.Services.CreateScope();
@@ -20,7 +20,8 @@ public static class DatabaseStartup
         await accountsDb.Database.MigrateAsync();
         await transactionsDb.Database.MigrateAsync();
 
-        await SeedAsync(accountsDb, transactionsDb);
+        if (app.Configuration.GetValue("Database:SeedDemoData", false))
+            await SeedAsync(accountsDb, transactionsDb);
     }
 
     private static async Task SeedAsync(AccountsDbContext accountsDb, TransactionsDbContext transactionsDb)
