@@ -82,10 +82,25 @@ export default function TransactionForm({
 
   const onDelete = async () => {
     if (!editing) return;
-    if (!confirm("Excluir esta transação?")) return;
-    await remove.mutateAsync(editing.id);
-    onClose();
+    const message = editing.type === TransactionType.Transfer
+      ? "Excluir esta transferência das duas contas?"
+      : "Excluir esta transação?";
+    if (!confirm(message)) return;
+    remove.mutate(editing.id, { onSuccess: onClose });
   };
+
+  if (editing?.type === TransactionType.Transfer) {
+    return (
+      <Sheet title="Transferência" onClose={onClose}>
+        <p className="text-sm text-slate-300">Transferências não podem ser editadas. A exclusão remove os lançamentos das duas contas.</p>
+        <p className="mt-3 font-semibold text-white">{editing.description || "Transferência"} · {brl(editing.amount)}</p>
+        {remove.isError && <p role="alert" className="mt-3 text-sm text-rose-400">Não foi possível excluir a transferência. Verifique se as duas partes estão disponíveis.</p>}
+        <button type="button" onClick={onDelete} disabled={busy} className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 py-3 font-medium text-rose-400 disabled:opacity-60">
+          <Trash2 size={18} /> {remove.isPending ? "Excluindo…" : "Excluir transferência"}
+        </button>
+      </Sheet>
+    );
+  }
 
   return (
     <Sheet title={isEdit ? "Editar transação" : "Nova transação"} onClose={onClose}>
@@ -181,6 +196,7 @@ export default function TransactionForm({
             <Trash2 size={18} /> Excluir
           </button>
         )}
+        {remove.isError && <p role="alert" className="mt-2 text-sm text-rose-400">Não foi possível excluir a transação.</p>}
       </form>
     </Sheet>
   );

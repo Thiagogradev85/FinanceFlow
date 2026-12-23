@@ -150,10 +150,11 @@ Stack de produção: **Render** (serviço único via Docker, blueprint `render.y
 | GET / POST / PUT / DELETE | `/api/categories` · `/api/categories/{id}` | CRUD de categorias (receita/despesa) |
 | GET / POST / PUT / DELETE | `/api/transactions?year=&month=` · `/api/transactions/{id}` | CRUD de transações (sem `year/month` → últimas de todos os meses; com ambos → filtra o mês) |
 | POST | `/api/transactions/installment` | Compra parcelada: cria N despesas mensais (valor da parcela × nº de vezes) |
+| POST | `/api/transactions/transfer` | Transferência entre contas: cria dois lançamentos vinculados |
 | GET | `/api/transactions/commitments?months=` | Total parcelado já comprometido para os próximos meses |
 | GET | `/health` | Healthcheck |
 
-> No app a navegação é por **abas** embaixo: Início (saldo + últimas), Transações (toque pra editar), Categorias e Contas. Editar/excluir usa **soft delete** (arquiva, preserva histórico). Na aba **Contas**, a estrela ⭐ define a **conta principal** — o form de transação e o chat IA passam a usar ela por padrão (a 1ª conta criada já vira principal sozinha).
+> No app a navegação é por **abas** embaixo: Início (saldo + últimas), Transações (toque pra editar), Categorias e Contas. A exclusão usa **soft delete** (arquiva, preserva histórico). Transferências não podem ser editadas; ao excluí-las, os lançamentos das duas contas são excluídos juntos. Na aba **Contas**, a estrela ⭐ define a **conta principal** — o form de transação e o chat IA passam a usar ela por padrão (a 1ª conta criada já vira principal sozinha).
 
 Swagger: `http://localhost:5080/swagger`.
 

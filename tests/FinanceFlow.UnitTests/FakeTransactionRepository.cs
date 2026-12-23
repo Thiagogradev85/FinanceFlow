@@ -65,14 +65,23 @@ public sealed class FakeTransactionRepository(IEnumerable<Transaction> transacti
     public Task AddRangeAsync(IEnumerable<Transaction> transactions, CancellationToken ct = default)
         => throw new NotImplementedException();
 
+    public Task<IReadOnlyList<Transaction>> ListByTransferGroupAsync(Guid userId, Guid transferGroupId, CancellationToken ct = default)
+    {
+        IReadOnlyList<Transaction> result = _transactions
+            .Where(t => t.UserId == userId && !t.IsDeleted && t.TransferGroupId == transferGroupId)
+            .ToList();
+        return Task.FromResult(result);
+    }
+
     public Task<Transaction?> GetByIdAsync(Guid id, CancellationToken ct = default)
-        => throw new NotImplementedException();
+        => Task.FromResult(_transactions.FirstOrDefault(t => t.Id == id && !t.IsDeleted));
 
     public Task AddAsync(Transaction entity, CancellationToken ct = default)
         => throw new NotImplementedException();
 
     public void Update(Transaction entity)
-        => throw new NotImplementedException();
+    {
+    }
 
     public void Remove(Transaction entity)
         => throw new NotImplementedException();
