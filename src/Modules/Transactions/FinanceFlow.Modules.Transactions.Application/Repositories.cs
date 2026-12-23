@@ -11,6 +11,7 @@ public interface ICategoryRepository : IRepository<Category>
 public interface ITransactionRepository : IRepository<Transaction>
 {
     Task AddRangeAsync(IEnumerable<Transaction> transactions, CancellationToken ct = default);
+    Task<IReadOnlyList<Transaction>> ListByTransferGroupAsync(Guid userId, Guid transferGroupId, CancellationToken ct = default);
     Task<IReadOnlyList<Transaction>> ListByUserAndMonthAsync(Guid userId, int year, int month, CancellationToken ct = default);
     Task<IReadOnlyList<Transaction>> ListRecentByUserAsync(Guid userId, int take, CancellationToken ct = default);
     Task<(decimal income, decimal expense)> GetMonthTotalsAsync(Guid userId, int year, int month, CancellationToken ct = default);

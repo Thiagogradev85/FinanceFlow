@@ -19,6 +19,12 @@ internal sealed class TransactionRepository(TransactionsDbContext db) : ITransac
 
     public void Remove(Transaction entity) => db.Transactions.Remove(entity);
 
+    public async Task<IReadOnlyList<Transaction>> ListByTransferGroupAsync(
+        Guid userId, Guid transferGroupId, CancellationToken ct = default) =>
+        await db.Transactions
+            .Where(t => t.UserId == userId && t.TransferGroupId == transferGroupId)
+            .ToListAsync(ct);
+
     public async Task<IReadOnlyList<Transaction>> ListByUserAndMonthAsync(
         Guid userId, int year, int month, CancellationToken ct = default)
     {
